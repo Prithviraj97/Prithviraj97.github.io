@@ -5,640 +5,440 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prithvi Raj Singh</title>
-    <!-- <link rel="stylesheet" href="style.css"> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <!-- integrity="sha512-xyz" crossorigin="anonymous" -->
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta name="description"
+        content="Prithvi Raj Singh, researcher in 3D computer vision and robotics at the University of Louisiana at Lafayette.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <script src="lastUpdated.js" defer></script>
     <style>
+        :root {
+            --ground: #FBFAF7;
+            --ink: #22252A;
+            --ink-strong: #16181C;
+            --muted: #4A4F57;
+            --faint: #6B6F76;
+            --rule: #E7E3DA;
+            --tint: #F3F0E8;
+            --link: #1F4E79;
+            --link-hover: #123452;
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-            line-height: 1.6;
-            color: #2d3748;
-            background: #ffffff;
-            padding-top: 70px;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            z-index: 1000;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: center;
-            /* center on larger screens */
-            align-items: center;
-            height: 70px;
-            position: relative;
-        }
-
-        .nav-brand {
-            font-size: 1.2em;
-            font-weight: 700;
-            color: #1a202c;
-            text-decoration: none;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 30px;
-            list-style: none;
             margin: 0;
+            background: var(--ground);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 19px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .nav-menu a {
-            color: #4a5568;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-            font-size: 0.95em;
+        a {
+            color: var(--link);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
         }
 
-        .nav-menu a:hover {
-            color: #2b6cb0;
-        }
-
-        .nav-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 6px;
-            background: transparent;
-            border: 0;
-            padding: 8px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #2d3748;
-            border-radius: 2px;
-            transition: transform 220ms ease, opacity 160ms linear;
-            display: block;
-        }
-
-        /* open state for hamburger */
-        .nav-toggle.open span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-
-        .nav-toggle.open span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .nav-toggle.open span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            padding: 60px 0 40px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .profile-photo {
-            flex-shrink: 0;
-        }
-
-        .profile-photo img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #e2e8f0;
-        }
-
-        .header-content {
-            flex: 1;
-            text-align: left;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            font-weight: 700;
-            color: #1a202c;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            font-size: 1.2em;
-            color: #4a5568;
-            margin-bottom: 20px;
-        }
-
-
-        .contact-links {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-            align-items: center;
-            /* vertically center icons and text */
-        }
-
-        .contact-links a {
-            color: #2b6cb0;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-            display: inline-flex;
-            /* ensure icon and text align */
-            align-items: center;
-            gap: 8px;
-            line-height: 1;
-        }
-
-        .contact-links i {
-            /* keep icons vertically centered and consistent */
-            line-height: 1;
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .contact-links a:hover {
-            color: #1a4d8f;
-        }
-
-        .phd-notice {
-            background: #edf2f7;
-            border-left: 4px solid #2b6cb0;
-            padding: 20px;
-            margin: 40px 0;
-            border-radius: 4px;
-        }
-
-        .phd-notice p {
-            color: #2d3748;
-            font-size: 1.05em;
-        }
-
-        section {
-            margin: 60px 0;
-        }
-
-        h2 {
-            font-size: 1.8em;
-            color: #1a202c;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        h3 {
-            font-size: 1.3em;
-            color: #2d3748;
-            margin: 25px 0 10px;
+        a:hover {
+            color: var(--link-hover);
         }
 
         p {
-            margin-bottom: 15px;
-            color: #4a5568;
+            margin: 0 0 20px;
         }
 
-        ul {
-            margin: 15px 0 15px 25px;
-            color: #4a5568;
+        p:last-child {
+            margin-bottom: 0;
         }
 
-        li {
-            margin-bottom: 8px;
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
-        .project-card {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 25px;
-            transition: box-shadow 0.3s;
+        /* Navigation */
+        .site-header {
+            border-bottom: 1px solid var(--rule);
         }
 
-        .project-card:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
-
-        .project-card h3 {
-            margin-top: 0;
-            color: #1a202c;
-        }
-
-        .project-link {
-            display: inline-block;
-            color: #2b6cb0;
-            text-decoration: none;
-            font-weight: 500;
-            margin-top: 10px;
-            transition: color 0.2s;
-        }
-
-        .project-link:hover {
-            color: #1a4d8f;
-        }
-
-        .experience-item {
-            margin-bottom: 30px;
-            padding-left: 20px;
-            border-left: 3px solid #e2e8f0;
-        }
-
-        .experience-item h3 {
-            margin-top: 0;
-        }
-
-        .tag-list {
+        .site-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px 32px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            font-family: var(--sans);
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+            color: var(--muted);
+        }
+
+        .site-nav a:hover {
+            color: var(--ink-strong);
+        }
+
+        .site-nav .brand {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 22px;
+        }
+
+        /* Intro */
+        .intro {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 28px 36px;
+            padding: 72px 0 56px;
+        }
+
+        .intro img {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex: none;
+        }
+
+        .intro-text {
+            flex: 1 1 360px;
+            min-width: 0;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 40px;
+            line-height: 1.15;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink-strong);
+        }
+
+        .role {
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin: 0;
+            font-family: var(--sans);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Sections */
+        section {
+            padding: 48px 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        section#about {
+            padding-top: 8px;
+            border-top: 0;
+        }
+
+        section#contact {
+            padding-bottom: 64px;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--faint);
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink-strong);
+        }
+
+        .areas {
+            margin: 0 0 24px;
+            padding: 18px 22px;
+            background: var(--tint);
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #3A3E45;
+        }
+
+        /* Experience */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .entry {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 28px;
+        }
+
+        .entry .when {
+            margin: 0;
+            flex: 0 0 140px;
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--faint);
+        }
+
+        .entry .what {
+            flex: 1 1 360px;
+            min-width: 0;
+        }
+
+        .org {
+            margin: 0 0 8px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Courses */
+        .courses {
             list-style: none;
-            margin: 20px 0;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--rule);
         }
 
-        .tag-list li {
-            background: #edf2f7;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            color: #2d3748;
+        .courses li {
+            display: flex;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--rule);
         }
 
+        .courses .code {
+            flex: 0 0 72px;
+            font-family: var(--sans);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.9;
+            color: var(--link);
+        }
+
+        .sans {
+            font-family: var(--sans);
+            font-size: 15px;
+        }
+
+        .email-big {
+            font-size: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Footer */
         footer {
-            text-align: center;
-            padding: 40px 0;
-            margin-top: 60px;
-            border-top: 1px solid #e2e8f0;
-            color: #718096;
+            border-top: 1px solid var(--rule);
         }
 
-        @media (max-width: 768px) {
+        footer .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 24px;
+            padding-top: 28px;
+            padding-bottom: 40px;
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--faint);
+        }
+
+        @media (max-width: 560px) {
+            body {
+                font-size: 18px;
+            }
+
             h1 {
-                font-size: 2em;
+                font-size: 34px;
             }
 
-            h2 {
-                font-size: 1.5em;
+            .intro {
+                padding: 48px 0 40px;
             }
 
-            .container {
-                padding: 15px;
-            }
-
-            header {
-                flex-direction: column;
-                text-align: center;
-                padding: 40px 0 30px;
-            }
-
-            .header-content {
-                text-align: center;
-            }
-
-            .contact-links {
-                justify-content: center;
-            }
-
-            .profile-photo img {
-                width: 200px;
-                height: 200px;
-            }
-
-            /* Nav responsive adjustments */
-            .nav-container {
-                justify-content: space-between;
-                /* put hamburger on right */
-            }
-
-            .nav-toggle {
-                display: flex;
-            }
-
-            .nav-menu {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                flex-direction: column;
-                gap: 0;
-                display: none;
-                /* hidden by default */
-                padding: 10px 20px;
-                border-bottom: 1px solid #e2e8f0;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-
-            .nav-menu li {
-                padding: 10px 0;
+            .intro img {
+                width: 112px;
+                height: 112px;
             }
         }
     </style>
 </head>
 
 <body>
-    <nav>
-        <div class="nav-container">
-            <!-- <a href="#" class="nav-brand">Prithvi Raj Singh</a> -->
-            <ul class="nav-menu" id="navMenu" role="menubar">
-                <li><a href="#about">About</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#teaching">Teaching</a></li>
-                <li><a href="https://Prithviraj97.github.io/hobby.html">Hobbies</a></li>
-                <li><a href="https://Prithviraj97.github.io/publications_page.html">Publications</a></li>
-                <li><a href="https://Prithviraj97.github.io/tutorials_page.html">Tutorials & Notes</a></li>
-                <!-- <li><a href="#projects">Projects</a></li> -->
-                <!-- <li><a href="#experience">Experience</a></li> -->
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-    <div class="container">
-        <header>
-            <div class="profile-photo">
-                <img src="https://Prithviraj97.github.io/IMG_Profile.JPG" alt="Prithvi Raj Singh">
+    <header class="site-header">
+        <nav class="site-nav wrap" aria-label="Main">
+            <a href="#top" class="brand">Prithvi Raj Singh</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#research">Research</a>
+                <a href="#teaching">Teaching</a>
+                <a href="publications_page.html">Publications</a>
+                <a href="tutorials_page.html">Notes</a>
+                <a href="hobby.html">Hobbies</a>
+                <a href="#contact">Contact</a>
             </div>
-            <div class="header-content">
-                <h1>Prithvi Raj Singh</h1>
-                <p class="subtitle">Researcher | University of Louisiana at Lafayette</p>
-                <div class="contact-links">
-                    <a href="mailto:prithvirajsingh351@gmail.com"><i class="fa fa-envelope"
-                            aria-hidden="true"></i>Email</a>
-                    <a href="https://github.com/Prithviraj97" target="_blank"><i
-                            class="fab fa-github fa-2x"></i>GitHub</a>
-                    <a href="#cv"><i class="fa fa-file" aria-hidden="true"></i>CV</a>
-                    <a href="https://scholar.google.com/citations?user=is01NgsAAAAJ&hl=en" target="_blank"><i
-                            class="fas fa-fw fa-graduation-cap fa-2x"></i>Google Scholar</a>
-                    <a href="https://www.linkedin.com/in/prithvi-singh25/" target="_blank" title="LinkedIn"><i
-                            class="fab fa-linkedin fa-2x"></i>LinkedIn</a>
-                </div>
-            </div>
-        </header>
+        </nav>
+    </header>
 
-        <!-- <div class="phd-notice">
-            <p><strong>Seeking PhD Opportunities for Fall 2026</strong> — I am actively applying for PhD positions in
-                Computer Science and/or Robotics with focus on 3D Vision and Robotics Systems. If you believe I would be a strong fit for your
-                program or lab, I would greatly appreciate an opportunity for an Interview. </p> 
-                <a href="https://Prithviraj97.github.io/portfolio_page.html">My PhD Portfolio</a>
-        </div> -->
+    <main id="top" class="wrap">
+        <div class="intro">
+            <img src="IMG_Profile.JPG" alt="Portrait of Prithvi Raj Singh">
+            <div class="intro-text">
+                <h1>Prithvi Raj Singh</h1>
+                <p class="role">Researcher, Informatics Research Institute · University of Louisiana at Lafayette</p>
+                <p class="links">
+                    <a href="mailto:prithvirajsingh351@gmail.com">Email</a>
+                    <a href="https://scholar.google.com/citations?user=is01NgsAAAAJ&amp;hl=en">Google Scholar</a>
+                    <a href="https://github.com/Prithviraj97">GitHub</a>
+                    <a href="https://www.linkedin.com/in/prithvi-singh25/">LinkedIn</a>
+                    <a href="#cv">CV</a>
+                </p>
+            </div>
+        </div>
 
         <section id="about">
             <h2>About</h2>
-            <p>I am currently a Researcher in the Informatics Research Institute at the University of Louisiana at
-                Lafayette, where I conduct research in computer vision and robotics. My work bridges theoretical computer vision research with
+            <p>I am a researcher at the Informatics Research Institute at the University of Louisiana at Lafayette,
+                working in computer vision and robotics. My work connects theoretical computer vision research with
                 practical applications in robotics and edge computing.</p>
-
-            <p>I completed my MS in Computer Science at the <a href="www.louisiana.edu">University of Louisiana at
-                    Lafayette</a> under the co-advisement
-                of <a href="https://userweb.ucs.louisiana.edu/~nrg0821/">Dr. Raju Gottumukkala</a> and <a
-                    href="https://scholar.google.com/citations?user=yCwFNtMAAAAJ&hl=en">Dr. Anthony S. Maida.</a>,
-                focusing on real-time detection and tracking of fast-moving small objects tailored towards Racquetball
-                playing robot. I completed
-                all my research work in the Department of Mechanical Enginnering. Prior to that, I
-                earned my BS in Computer Science with a minor in Mathematics from <a href="www.mcneese.edu ">McNeese
-                    State University,</a> where I
-                served as President of the ACM chapter and founding member of the robotics club.</p>
-
-            <p>Originally from Birgunj, Nepal, I grew up in a working-class family and spent much of my childhood in my
-                ancestral village. After completing my high school, I came to the United States to pursue undergraduate
-                degree with plans to get PhD. I am proud of how far I have come.</p>
+            <p>I completed my MS in Computer Science at the <a href="https://louisiana.edu">University of Louisiana at
+                    Lafayette</a>, co-advised by <a href="https://userweb.ucs.louisiana.edu/~nrg0821/">Dr. Raju
+                    Gottumukkala</a> and <a href="https://scholar.google.com/citations?user=yCwFNtMAAAAJ&amp;hl=en">Dr.
+                    Anthony S. Maida</a>. My thesis focused on real-time detection and tracking of fast-moving small
+                objects for a racquetball-playing robot, with all research carried out in the Department of Mechanical
+                Engineering. Before that, I earned a BS in Computer Science with a minor in Mathematics from <a
+                    href="https://mcneese.edu">McNeese State University</a>, where I served as President of the ACM
+                chapter and was a founding member of the robotics club.</p>
+            <p>I am originally from Birgunj, Nepal. I grew up in a working-class family and spent much of my childhood in
+                my ancestral village. After high school I came to the United States for my undergraduate degree, with
+                plans to pursue a PhD. I am proud of how far I have come.</p>
         </section>
 
         <section id="research">
-            <h2>Research Interests</h2>
-            <p>My research focuses on advancing 3D computer vision algorithms for robotics applications, particularly in
-                challenging scenarios involving fast-moving small objects. I work at the intersection of classical
-                computer vision, deep learning, and physics-informed models to create robust perception systems that
-                operate efficiently on edge devices.</p>
+            <h2>Research</h2>
+            <p>My research advances 3D computer vision for robotics, particularly in challenging scenarios involving
+                fast-moving small objects. I work at the intersection of classical computer vision, deep learning and
+                physics-informed models to build robust perception systems that run efficiently on edge devices.</p>
+            <p class="areas">3D computer vision · Robotic perception · Scene understanding and reconstruction · Object
+                detection and tracking · Edge computing and TinyML · Reinforcement learning</p>
+            <p>During my graduate work I developed a hybrid system that pairs a kinematic motion model with a YOLO
+                detector to detect and track a tiny racquetball. This involved extensive experiments with detection
+                architectures (YOLOv5–8, SSD, Faster R-CNN) and tracking algorithms (Kalman filter, SORT, DeepSORT) to
+                handle motion blur and occlusion, and improved tracking accuracy for fast-moving small objects in 3D
+                space.</p>
+            <p>I care about making advanced vision algorithms practical and deployable on resource-constrained devices
+                such as the Jetson TX and Raspberry Pi.</p>
+        </section>
 
-            <h3>Primary Areas</h3>
-            <ul class="tag-list">
-                <li>3D Computer Vision</li>
-                <li>Robotics Systems</li>
-                <li>Scene Understanding and Reconstruction</li>
-                <li>Object Tracking & Detection</li>
-                <li>Robotics Perception</li>
-                <li>Edge Computing & TinyML</li>
-                <li>Reinforcement Learning</li>
-            </ul>
-
-            <p>During my graduate work, I developed a hybrid system that use kinematics motion model along with YOLO
-                detector to detect and track tiny racquetball. This work involved extensive experimentation with various
-                detection architectures (YOLOv5-8, SSD, Faster R-CNN) and tracking algorithms (Kalman Filter, SORT, Deep
-                SORT) to handle motion blur and occlusions. The results demonstrated significant improvements in
-                tracking accuracy for fast-moving small objects in 3D space.</p>
-            I am passionate about making advanced vision algorithms
-            practical and deployable on resource-constrained devices like Jetson TX and Raspberry Pi.</p>
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="timeline">
+                <div class="entry">
+                    <p class="when">Aug 2024 – now</p>
+                    <div class="what">
+                        <h3>Visiting Lecturer</h3>
+                        <p class="org">McNeese State University</p>
+                        <p>Teaching introductory and advanced programming (Python, Java) and machine learning.
+                            Developing course materials, assignments and exams, and mentoring students.</p>
+                    </div>
+                </div>
+                <div class="entry">
+                    <p class="when">2 years</p>
+                    <div class="what">
+                        <h3>Associate Software Engineer</h3>
+                        <p class="org">Louisiana Transportation Research Center (LTRC)</p>
+                        <p>Built software for transportation researchers and geotechnical engineers in VB.NET and C#.
+                            Led development of GeoTechPileCPT for the Louisiana Department of Transportation. Worked
+                            with ASP.NET, Azure DevOps, and Windows and web applications.</p>
+                    </div>
+                </div>
+                <div class="entry">
+                    <p class="when">Graduate study</p>
+                    <div class="what">
+                        <h3>Research Assistant</h3>
+                        <p class="org">Cyber-Physical and Human Systems Lab</p>
+                        <p>Worked mainly on 3D localization and tracking of fast-moving tiny objects, and contributed to
+                            other lab projects and data collections. Mentored undergraduate students and helped with lab
+                            administration.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section id="teaching">
             <h2>Teaching</h2>
-            <p>At McNeese State University, I teach courses spanning from introductory programming to advanced machine
-                learning:</p>
-
-            <div class="experience-item">
-                <h3>Current & Past Courses</h3>
-                <ul>
-                    <li><strong>CS 431</strong> - Machine Learning</li>
-                    <li><strong>CS 282</strong> - Object-Oriented Design (Advanced Java)</li>
-                    <li><strong>CS 281</strong> - Introduction to Computer Science II (Java)</li>
-                    <li><strong>CS 180</strong> - Introduction to Computer Science I (Python)</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- <section id="projects">
-            <h2>Selected Projects</h2>
-
-            <div class="project-card">
-                <h3>MS Thesis: Real-time Object Detection and Tracking of Fast-moving Small Objects using RGB-D camera and Computer Vision Technicques.</h3>
-                <p>Developed novel tracking algorithms combining Kalman filtering with kinematic models to detect and
-                    track fast-moving small objects in 3D space using RGB-D cameras. Experimented with YOLOv5-8 and
-                    various single/multi-stage detectors. Results demonstrated significant improvements in tracking
-                    accuracy for challenging scenarios with motion blur.</p>
-                <a href="https://www.proquest.com/docview/3073043126" class="project-link" target="_blank">View Thesis
-                    →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Object Detection with Deep Reinforcement Learning</h3>
-                <p>Formulated object detection as a sequential decision-making process where an RL agent refines
-                    bounding box predictions. Trained on PASCAL VOC2012 using VGG16 backbone, achieving AP of 36.68 and
-                    recall of 59.0 for IoU threshold of 0.5.</p>
-                <a href="https://Prithviraj97.github.io/Reinforcement_Learning_Final.pdf" class="project-link"
-                    target="_blank">Read Paper →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Learning with Limited Samples</h3>
-                <p>Conducted experimental analysis comparing CNNs, Compact Convolutional Transformers, and Vision
-                    Transformers on image classification with limited data. Results showed that lighter CNN models
-                    significantly outperformed heavier architectures like ViT in both accuracy and speed for small
-                    datasets (CIFAR-10, CIFAR-100, MNIST).</p>
-                <a href="https://github.com/Prithviraj97/CS598DeepLearning" class="project-link" target="_blank">View
-                    Code →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Transformer-based NLP and Vision</h3>
-                <p>Implemented transformers for sentiment analysis, language translation (English-French,
-                    English-Spanish, Portuguese-English), and image classification. Achieved 78% exact match on question
-                    answering and 70% test accuracy on CIFAR-10 with Vision Transformers.</p>
-                <a href="https://github.com/Prithviraj97/NeuralNetworks" class="project-link" target="_blank">View
-                    Repository →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Drillobotics: Automated Drill Rig</h3>
-                <p>Collaborated with the Petroleum Engineering Department to design an automated drill rig prototype.
-                    Integrated multiple sensors for real-time precision analysis and championed automation in oil field
-                    drilling operations.</p>
-            </div>
-
-            <div class="project-card">
-                <h3>Bidirectional Autonomous Robot</h3>
-                <p>Built a bidirectional robot from scratch implementing BFS for optimal path planning. The robot used
-                    ultrasonic and lidar sensors for obstacle detection and dynamic path recomputation.</p>
-                <a href="https://github.com/Prithviraj97/Servitor" class="project-link" target="_blank">View Repository
-                    →</a>
-            </div>
-        </section> -->
-
-        <section id="experience">
-            <h2>Professional Experience</h2>
-
-            <div class="experience-item">
-                <h3>Visiting Lecturer — McNeese State University</h3>
-                <p><em>Since Aug 2024</em></p>
-                <p>Teaching introductory and advanced programming courses (Python, Java) as well as machine learning.
-                    Developing course materials, assignments, and exams. Providing mentorship and support to students.
-                </p>
-            </div>
-
-            <div class="experience-item">
-                <h3>Associate Software Engineer — Louisiana Transportation Research Center (LTRC)</h3>
-                <p><em>2 years</em></p>
-                <p>Developed software solutions for transportation researchers and geotechnical engineers using VB.NET
-                    and C#. Led development of GeoTechPileCPT software for the Louisiana Department of Transportation.
-                    Gained expertise in ASP.NET, Azure DevOps, and Windows/Web application development.</p>
-            </div>
-
-            <div class="experience-item">
-                <h3>Research Assistant — Cyber-Physical and Human Systems Lab</h3>
-                <p>Worked primarily on Computer Vision problems - 3D object localization and tracking of fast moving
-                    tiny
-                    objects. I also contributed across various other projects and data collections. As a grdauate
-                    student, I
-                    mentored undergraduate students and assisted with lab administration tasks.
-                </p>
-            </div>
+            <p>At McNeese State University I teach courses from introductory programming to machine learning.</p>
+            <ul class="courses">
+                <li><span class="code">CS 431</span><span>Machine Learning</span></li>
+                <li><span class="code">CS 282</span><span>Object-Oriented Design (Advanced Java)</span></li>
+                <li><span class="code">CS 281</span><span>Introduction to Computer Science II (Java)</span></li>
+                <li><span class="code">CS 180</span><span>Introduction to Computer Science I (Python)</span></li>
+            </ul>
         </section>
 
         <section id="software">
-            <h2>Software Developed</h2>
-            <p><strong>GeoTechPileCPT</strong> — Designed for the Louisiana Department of Transportation under Federal
-                Highway Commission funding. Used for geotechnical analysis and pile foundation design.</p>
-            <a href="https://www.ltrc.lsu.edu/research_products.html" class="project-link" target="_blank">Download from
-                LTRC →</a>
+            <h2>Software</h2>
+            <h3>GeoTechPileCPT</h3>
+            <p style="margin-top: 6px">Geotechnical analysis and pile foundation design software, built for the
+                Louisiana Department of Transportation with Federal Highway Administration funding.</p>
+            <p class="sans"><a href="https://www.ltrc.lsu.edu/research_products.html">Download from LTRC →</a></p>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
-            <p>I'm always open to discussing research opportunities, collaborations, or PhD positions.</p>
-            <div class="contact-links">
-                <a href="mailto:prithvirajsingh351@gmail.com">Email</a>
-                <a href="https://github.com/Prithviraj97" target="_blank">GitHub</a>
-                <a href="https://scholar.google.com/citations?user=is01NgsAAAAJ&hl=en" target="_blank">Google
-                    Scholar</a>
-                <a href="#cv">Download CV</a>
-            </div>
+            <p>I'm always happy to talk about research, collaborations or PhD opportunities. The best way to reach me is
+                by email.</p>
+            <p class="email-big"><a href="mailto:prithvirajsingh351@gmail.com">prithvirajsingh351@gmail.com</a></p>
         </section>
+    </main>
 
-        <!-- <footer>
-            <p>© 2024 Prithvi Raj Singh. Last updated October 2024.</p>
-        </footer> -->
-        <footer>
-            <p id="last-updated">Last Updated: <span id="last-updated-date"></span></p>
-            <p>Website under construction</p>
-            <div class="copyright">
-                &copy; 2023 Prithvi Raj Singh. All rights reserved.
-            </div>
-        </footer>
-    </div>
-    <script>
-        // Mobile menu toggle
-        const navToggle = document.getElementById('navToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        function toggleMobileMenu() {
-            const isOpen = navMenu.classList.toggle('active');
-            navToggle.classList.toggle('open', isOpen);
-            navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        }
-
-        navToggle.addEventListener('click', toggleMobileMenu);
-
-        // Close menu when clicking on a link (mobile behavior)
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    navMenu.classList.remove('active');
-                    navToggle.classList.remove('open');
-                    navToggle.setAttribute('aria-expanded', 'false');
-                }
-            });
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const offsetTop = target.offsetTop - 80;
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
-    <script src="script.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" integrity="sha512-xyz"
-        crossorigin="anonymous"></script>
+    <footer>
+        <div class="wrap">
+            <span>&copy; 2026 Prithvi Raj Singh</span>
+            <span>Last updated: <span id="last-updated-date"></span></span>
+        </div>
+    </footer>
 </body>
 
 </html>
