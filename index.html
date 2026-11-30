@@ -1,444 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prithvi Raj Singh</title>
-    <meta name="description"
-        content="Prithvi Raj Singh, researcher in 3D computer vision and robotics at the University of Louisiana at Lafayette.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <script src="lastUpdated.js" defer></script>
-    <style>
-        :root {
-            --ground: #FBFAF7;
-            --ink: #22252A;
-            --ink-strong: #16181C;
-            --muted: #4A4F57;
-            --faint: #6B6F76;
-            --rule: #E7E3DA;
-            --tint: #F3F0E8;
-            --link: #1F4E79;
-            --link-hover: #123452;
-            --serif: 'Source Serif 4', Georgia, serif;
-            --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 24px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--ground);
-            color: var(--ink);
-            font-family: var(--serif);
-            font-size: 19px;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: var(--link);
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-        }
-
-        a:hover {
-            color: var(--link-hover);
-        }
-
-        p {
-            margin: 0 0 20px;
-        }
-
-        p:last-child {
-            margin-bottom: 0;
-        }
-
-        .wrap {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Navigation */
-        .site-header {
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .site-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px 32px;
-            padding-top: 20px;
-            padding-bottom: 20px;
-            font-family: var(--sans);
-            font-size: 15px;
-            line-height: 1.4;
-        }
-
-        .site-nav a {
-            text-decoration: none;
-            color: var(--muted);
-        }
-
-        .site-nav a:hover {
-            color: var(--ink-strong);
-        }
-
-        .site-nav .brand {
-            color: var(--ink);
-            font-weight: 600;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 22px;
-        }
-
-        /* Intro */
-        .intro {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 28px 36px;
-            padding: 72px 0 56px;
-        }
-
-        .intro img {
-            width: 132px;
-            height: 132px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex: none;
-        }
-
-        .intro-text {
-            flex: 1 1 360px;
-            min-width: 0;
-        }
-
-        h1 {
-            margin: 0 0 6px;
-            font-size: 40px;
-            line-height: 1.15;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            color: var(--ink-strong);
-        }
-
-        .role {
-            margin: 0 0 18px;
-            color: var(--muted);
-        }
-
-        .links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 20px;
-            margin: 0;
-            font-family: var(--sans);
-            font-size: 15px;
-            line-height: 1.5;
-        }
-
-        /* Sections */
-        section {
-            padding: 48px 0;
-            border-top: 1px solid var(--rule);
-        }
-
-        section#about {
-            padding-top: 8px;
-            border-top: 0;
-        }
-
-        section#contact {
-            padding-bottom: 64px;
-        }
-
-        h2 {
-            margin: 0 0 16px;
-            font-family: var(--sans);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--faint);
-        }
-
-        h3 {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink-strong);
-        }
-
-        .areas {
-            margin: 0 0 24px;
-            padding: 18px 22px;
-            background: var(--tint);
-            border-radius: 6px;
-            font-size: 17px;
-            line-height: 1.8;
-            color: #3A3E45;
-        }
-
-        /* Experience */
-        .timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
-            margin-top: 24px;
-        }
-
-        .entry {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 28px;
-        }
-
-        .entry .when {
-            margin: 0;
-            flex: 0 0 140px;
-            font-family: var(--sans);
-            font-size: 14px;
-            line-height: 1.9;
-            color: var(--faint);
-        }
-
-        .entry .what {
-            flex: 1 1 360px;
-            min-width: 0;
-        }
-
-        .org {
-            margin: 0 0 8px;
-            color: var(--muted);
-            font-style: italic;
-        }
-
-        /* Courses */
-        .courses {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            border-top: 1px solid var(--rule);
-        }
-
-        .courses li {
-            display: flex;
-            gap: 20px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .courses .code {
-            flex: 0 0 72px;
-            font-family: var(--sans);
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.9;
-            color: var(--link);
-        }
-
-        .sans {
-            font-family: var(--sans);
-            font-size: 15px;
-        }
-
-        .email-big {
-            font-size: 22px;
-            overflow-wrap: anywhere;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--rule);
-        }
-
-        footer .wrap {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 8px 24px;
-            padding-top: 28px;
-            padding-bottom: 40px;
-            font-family: var(--sans);
-            font-size: 14px;
-            line-height: 1.5;
-            color: var(--faint);
-        }
-
-        @media (max-width: 560px) {
-            body {
-                font-size: 18px;
-            }
-
-            h1 {
-                font-size: 34px;
-            }
-
-            .intro {
-                padding: 48px 0 40px;
-            }
-
-            .intro img {
-                width: 112px;
-                height: 112px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prithvi Raj Singh · Computer Vision &amp; Robotics</title>
+  <meta name="description" content="Prithvi Raj Singh, researcher in 3D computer vision and robotics at the University of Louisiana at Lafayette.">
+  <meta property="og:title" content="Prithvi Raj Singh">
+  <meta property="og:description" content="Researcher in 3D computer vision and robotics: tracking fast, small objects with physics-guided perception.">
+  <meta property="og:image" content="https://prithviraj97.github.io/assets/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-
 <body>
-    <header class="site-header">
-        <nav class="site-nav wrap" aria-label="Main">
-            <a href="#top" class="brand">Prithvi Raj Singh</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#research">Research</a>
-                <a href="#teaching">Teaching</a>
-                <a href="publications_page.html">Publications</a>
-                <a href="tutorials_page.html">Notes</a>
-                <a href="hobby.html">Hobbies</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <main id="top" class="wrap">
-        <div class="intro">
-            <img src="IMG_Profile.JPG" alt="Portrait of Prithvi Raj Singh">
-            <div class="intro-text">
-                <h1>Prithvi Raj Singh</h1>
-                <p class="role">Researcher, Informatics Research Institute · University of Louisiana at Lafayette</p>
-                <p class="links">
-                    <a href="mailto:prithvirajsingh351@gmail.com">Email</a>
-                    <a href="https://scholar.google.com/citations?user=is01NgsAAAAJ&amp;hl=en">Google Scholar</a>
-                    <a href="https://github.com/Prithviraj97">GitHub</a>
-                    <a href="https://www.linkedin.com/in/prithvi-singh25/">LinkedIn</a>
-                    <a href="#cv">CV</a>
-                </p>
-            </div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">P</span><span class="brand-name">Prithvi Raj Singh</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="blog.html">Notes</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <!-- TODO: point this at your CV PDF once it is in the repo -->
+      <a class="nav-cv" href="#cv">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="top" class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="dot"></span>Computer vision · Robotics · Edge AI</p>
+      <h1>Teaching robots to see <em>fast, tiny things</em> in 3D.</h1>
+      <p class="lead">I'm Prithvi Raj Singh, a researcher at the Informatics Research Institute, University of Louisiana at Lafayette. I pair deep learning with physics-based motion models to build perception systems that run in real time on edge hardware.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#research">Explore my research
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#publications">Read the papers</a>
+      </div>
+      <ul class="socials">
+        <li><a href="mailto:prithvirajsingh351@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=is01NgsAAAAJ&amp;hl=en"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/Prithviraj97"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/prithvi-singh25/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <div class="portrait">
+      <svg class="trail" viewBox="0 0 420 520" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 120 C 70 10, 130 10, 170 70 S 230 200, 260 40 S 340 -10, 414 150" fill="none" stroke="#2B47C7" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.7"/>
+        <path d="M6 470 C 80 400, 150 520, 230 470 S 360 380, 414 430" fill="none" stroke="#16181D" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.35"/>
+        <circle cx="6" cy="120" r="3" fill="#2B47C7" opacity="0.25"/>
+        <circle cx="170" cy="70" r="4" fill="#2B47C7" opacity="0.45"/>
+        <circle cx="260" cy="40" r="5" fill="#2B47C7" opacity="0.7"/>
+        <circle cx="414" cy="150" r="7" fill="#2B47C7"/>
+      </svg>
+      <div class="frame"><img src="assets/profile.jpg" alt="Portrait of Prithvi Raj Singh" width="720" height="960"></div>
+      <p class="focus-card"><span class="label">Current focus</span><strong>3D tracking of fast-moving small objects</strong></p>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="about">
+        <div class="about-head">
+          <p class="kicker">01 · About</p>
+          <h2 class="display">From Birgunj to the robotics lab</h2>
         </div>
+        <div class="about-body">
+          <p>I completed my MS in Computer Science at the <a href="https://louisiana.edu">University of Louisiana at Lafayette</a>, co-advised by <a href="https://userweb.ucs.louisiana.edu/~nrg0821/">Dr. Raju Gottumukkala</a> and <a href="https://scholar.google.com/citations?user=yCwFNtMAAAAJ&amp;hl=en">Dr. Anthony S. Maida</a>. My thesis tackled real-time detection and tracking of fast-moving small objects for a racquetball-playing robot. Before that I earned a BS in Computer Science, with a minor in Mathematics, from <a href="https://mcneese.edu">McNeese State University</a>, where I was President of the ACM chapter and a founding member of the robotics club.</p>
+          <p>I'm originally from Birgunj, Nepal. I grew up in a working-class family and spent much of my childhood in my ancestral village, then came to the United States for my undergraduate degree with plans to pursue a PhD. I'm proud of how far I've come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <section id="about">
-            <h2>About</h2>
-            <p>I am a researcher at the Informatics Research Institute at the University of Louisiana at Lafayette,
-                working in computer vision and robotics. My work connects theoretical computer vision research with
-                practical applications in robotics and edge computing.</p>
-            <p>I completed my MS in Computer Science at the <a href="https://louisiana.edu">University of Louisiana at
-                    Lafayette</a>, co-advised by <a href="https://userweb.ucs.louisiana.edu/~nrg0821/">Dr. Raju
-                    Gottumukkala</a> and <a href="https://scholar.google.com/citations?user=yCwFNtMAAAAJ&amp;hl=en">Dr.
-                    Anthony S. Maida</a>. My thesis focused on real-time detection and tracking of fast-moving small
-                objects for a racquetball-playing robot, with all research carried out in the Department of Mechanical
-                Engineering. Before that, I earned a BS in Computer Science with a minor in Mathematics from <a
-                    href="https://mcneese.edu">McNeese State University</a>, where I served as President of the ACM
-                chapter and was a founding member of the robotics club.</p>
-            <p>I am originally from Birgunj, Nepal. I grew up in a working-class family and spent much of my childhood in
-                my ancestral village. After high school I came to the United States for my undergraduate degree, with
-                plans to pursue a PhD. I am proud of how far I have come.</p>
-        </section>
+  <section id="research" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">02 · Research</p>
+        <h2 class="display">Perception that keeps up with physics</h2>
+        <p class="intro">I work where classical computer vision, deep learning and physics-informed models meet, building perception systems that stay robust under motion blur, occlusion and sudden bounces, and that still fit on a Jetson or a Raspberry Pi.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card lift research-card">
+          <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span>
+          <h3>Fast, small-object tracking</h3>
+          <p>Detecting and following a racquetball in 3D from an RGB-D camera, through motion blur, occlusion and abrupt changes in direction.</p>
+        </article>
+        <article class="card lift research-card">
+          <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c3-11 8-11 9-4s6 7 9-4"/><circle cx="3" cy="18" r="1.5"/><circle cx="12" cy="14" r="1.5"/><circle cx="21" cy="10" r="1.5"/></svg></span>
+          <h3>Physics-guided fusion</h3>
+          <p>Pairing learned detectors with kinematic motion models, so a tracker can reject outliers and carry a track through missed detections.</p>
+        </article>
+        <article class="card lift research-card">
+          <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+          <h3>Vision on the edge</h3>
+          <p>Making models small and fast enough for embedded boards through quantization, structured pruning and hardware-aware design.</p>
+        </article>
+      </div>
+      <ul class="tags" aria-label="Research areas">
+        <li>3D computer vision</li>
+        <li>Robotic perception</li>
+        <li>Scene understanding &amp; reconstruction</li>
+        <li>Object detection &amp; tracking</li>
+        <li>Edge computing &amp; TinyML</li>
+        <li>Reinforcement learning</li>
+      </ul>
+    </div>
+  </section>
 
-        <section id="research">
-            <h2>Research</h2>
-            <p>My research advances 3D computer vision for robotics, particularly in challenging scenarios involving
-                fast-moving small objects. I work at the intersection of classical computer vision, deep learning and
-                physics-informed models to build robust perception systems that run efficiently on edge devices.</p>
-            <p class="areas">3D computer vision · Robotic perception · Scene understanding and reconstruction · Object
-                detection and tracking · Edge computing and TinyML · Reinforcement learning</p>
-            <p>During my graduate work I developed a hybrid system that pairs a kinematic motion model with a YOLO
-                detector to detect and track a tiny racquetball. This involved extensive experiments with detection
-                architectures (YOLOv5–8, SSD, Faster R-CNN) and tracking algorithms (Kalman filter, SORT, DeepSORT) to
-                handle motion blur and occlusion, and improved tracking accuracy for fast-moving small objects in 3D
-                space.</p>
-            <p>I care about making advanced vision algorithms practical and deployable on resource-constrained devices
-                such as the Jetson TX and Raspberry Pi.</p>
-        </section>
+  <section id="publications" class="section">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div class="sec-head">
+          <p class="kicker">03 · Selected publications</p>
+          <h2 class="display">Papers &amp; preprints</h2>
+        </div>
+        <a class="more" href="publications_page.html">All publications
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ol class="pubs">
+        <li class="pub">
+          <p class="pub-year">2025</p>
+          <div class="pub-body">
+            <p class="chips"><span class="chip chip-accent">arXiv preprint</span><span class="chip">cs.CV</span></p>
+            <h3><a href="posts/physics-guided-fusion.html">Physics-Guided Fusion for Robust 3D Tracking of Fast Moving Small Objects</a></h3>
+            <p class="authors"><strong>Prithvi Raj Singh</strong>, Raju Gottumukkala, Anthony S. Maida, Alan B. Barhorst, Vijaya Gopu</p>
+            <p class="blurb">Deep detection plus a kinematics-based tracker with outlier correction; up to 70% lower average displacement error than Kalman-filter trackers on a custom racquetball dataset.</p>
+            <p class="links">
+              <a href="posts/physics-guided-fusion.html">Read the explainer</a>
+              <a href="https://arxiv.org/pdf/2510.20126">PDF</a>
+              <a href="https://arxiv.org/abs/2510.20126">arXiv</a>
+              <a href="posts/physics-guided-fusion.html#cite">BibTeX</a>
+            </p>
+          </div>
+        </li>
+        <li class="pub">
+          <p class="pub-year">2025</p>
+          <div class="pub-body">
+            <p class="chips"><span class="chip chip-accent">arXiv preprint</span><span class="chip">cs.CV</span></p>
+            <h3><a href="https://arxiv.org/abs/2509.18451">An Analysis of Kalman Filter based Object Tracking Methods for Fast-Moving Tiny Objects</a></h3>
+            <p class="authors"><strong>Prithvi Raj Singh</strong>, Anthony Maida, Raju Gottumukkala</p>
+            <p class="blurb">A systematic evaluation of Kalman-filter-based trackers on fast, irregularly bouncing objects, and where they break down.</p>
+            <p class="links">
+              <a href="https://arxiv.org/pdf/2509.18451">PDF</a>
+              <a href="https://arxiv.org/abs/2509.18451">arXiv</a>
+            </p>
+          </div>
+        </li>
+        <li class="pub">
+          <p class="pub-year">2024</p>
+          <div class="pub-body">
+            <p class="chips"><span class="chip">Master's thesis</span></p>
+            <h3><a href="https://www.proquest.com/docview/3073043126">Real-time Object Detection and Tracking of Fast-moving Small Objects using RGB-D Camera and Computer Vision Techniques</a></h3>
+            <p class="authors"><strong>Prithvi Raj Singh</strong> · University of Louisiana at Lafayette, ProQuest</p>
+            <p class="links"><a href="https://www.proquest.com/docview/3073043126">Thesis</a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-        <section id="experience">
-            <h2>Experience</h2>
-            <div class="timeline">
-                <div class="entry">
-                    <p class="when">Aug 2024 – Dec 2025</p>
-                    <div class="what">
-                        <h3>Visiting Lecturer</h3>
-                        <p class="org">McNeese State University</p>
-                        <p>Teaching introductory and advanced programming (Python, Java) and machine learning.
-                            Developing course materials, assignments and exams, and mentoring students.</p>
-                    </div>
-                </div>
-                <div class="entry">
-                    <p class="when">Aug 2021 - July 2023</p>
-                    <div class="what">
-                        <h3>Associate Software Engineer</h3>
-                        <p class="org">Louisiana Transportation Research Center (LTRC)</p>
-                        <p>Built software for transportation researchers and geotechnical engineers in VB.NET and C#.
-                            Led development of GeoTechPileCPT for the Louisiana Department of Transportation. Worked
-                            with ASP.NET, Azure DevOps, and Windows and web applications.</p>
-                    </div>
-                </div>
-                <div class="entry">
-                    <p class="when">Aug 2021 - July 2023</p>
-                    <div class="what">
-                        <h3>Research Assistant</h3>
-                        <p class="org">Cyber-Physical and Human Systems Lab</p>
-                        <p>Worked mainly on 3D localization and tracking of fast-moving tiny objects, and contributed to
-                            other lab projects and data collections. Mentored undergraduate students and helped with lab
-                            administration.</p>
-                    </div>
-                </div>
+  <section id="notes" class="section alt">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div class="sec-head">
+          <p class="kicker">04 · Notes &amp; writing</p>
+          <h2 class="display">Paper explainers and study notes</h2>
+        </div>
+        <a class="more" href="blog.html">All notes
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid-3">
+        <a class="card lift note-card" href="posts/physics-guided-fusion.html">
+          <span class="meta accent">Paper explainer · Oct 2025</span>
+          <span class="title">Why a tracker needs physics to follow a racquetball</span>
+          <span class="desc">A walkthrough of physics-guided fusion: what goes wrong with Kalman filters, and how kinematics fixes it.</span>
+          <span class="go">Read post →</span>
+        </a>
+        <a class="card lift note-card" href="ANN_Theory.pdf">
+          <span class="meta">Handwritten notes · 18 pages</span>
+          <span class="title">Introduction to neural networks</span>
+          <span class="desc">Backpropagation, activation functions and optimization, worked through by hand.</span>
+          <span class="go">Open PDF →</span>
+        </a>
+        <a class="card lift note-card" href="MNIST_training_guide.pdf">
+          <span class="meta">Guide · 11 pages</span>
+          <span class="title">MNIST from scratch, in Java</span>
+          <span class="desc">A lightweight ANN for digit recognition: forward pass, backward pass and gradient descent, no libraries.</span>
+          <span class="go">Open PDF →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">05 · Experience &amp; teaching</p>
+        <h2 class="display">Where I've worked</h2>
+      </div>
+      <div class="exp">
+        <ol class="timeline">
+          <li class="now">
+            <div class="rail"><span class="node"></span><span class="line"></span></div>
+            <div class="item">
+              <p class="when">Present</p>
+              <h3>Researcher</h3>
+              <p class="org">Informatics Research Institute, University of Louisiana at Lafayette</p>
+              <p class="desc">Computer vision and robotics research, from theory to edge deployment.</p>
             </div>
-        </section>
+          </li>
+          <li>
+            <div class="rail"><span class="node"></span><span class="line"></span></div>
+            <div class="item">
+              <p class="when">Aug 2024 – Dec 2025</p>
+              <h3>Visiting Lecturer</h3>
+              <p class="org">McNeese State University</p>
+              <p class="desc">Taught introductory and advanced programming (Python, Java) and machine learning; wrote course materials, assignments and exams; mentored students.</p>
+            </div>
+          </li>
+          <li>
+            <div class="rail"><span class="node"></span><span class="line"></span></div>
+            <div class="item">
+              <p class="when">Aug 2021 – Jul 2023</p>
+              <h3>Research Assistant</h3>
+              <p class="org">Cyber-Physical and Human Systems Lab, UL Lafayette</p>
+              <p class="desc">3D localization and tracking of fast-moving tiny objects; data collection, lab projects and mentoring undergraduates.</p>
+            </div>
+          </li>
+          <li>
+            <div class="rail"><span class="node"></span><span class="line"></span></div>
+            <div class="item">
+              <p class="when">Aug 2021 – Jul 2023</p>
+              <h3>Associate Software Engineer</h3>
+              <p class="org">Louisiana Transportation Research Center (LTRC)</p>
+              <p class="desc">Led development of GeoTechPileCPT for the Louisiana DOTD in VB.NET and C#, with ASP.NET and Azure DevOps.</p>
+            </div>
+          </li>
+        </ol>
 
-        <section id="teaching">
-            <h2>Teaching</h2>
-            <p>At McNeese State University I teach courses from introductory programming to machine learning.</p>
+        <div class="side" id="teaching">
+          <div class="card">
+            <h3>Courses taught · McNeese</h3>
             <ul class="courses">
-                <li><span class="code">CS 431</span><span>Machine Learning</span></li>
-                <li><span class="code">CS 282</span><span>Object-Oriented Design (Advanced Java)</span></li>
-                <li><span class="code">CS 281</span><span>Introduction to Computer Science II (Java)</span></li>
-                <li><span class="code">CS 180</span><span>Introduction to Computer Science I (Python)</span></li>
+              <li><span class="code">CS 431</span>Machine Learning</li>
+              <li><span class="code">CS 282</span>Object-Oriented Design (Java)</li>
+              <li><span class="code">CS 281</span>Intro to Computer Science II (Java)</li>
+              <li><span class="code">CS 180</span>Intro to Computer Science I (Python)</li>
             </ul>
-        </section>
-
-        <section id="software">
-            <h2>Software</h2>
-            <h3>GeoTechPileCPT</h3>
-            <p style="margin-top: 6px">Geotechnical analysis and pile foundation design software, built for the
-                Louisiana Department of Transportation with Federal Highway Administration funding.</p>
-            <p class="sans"><a href="https://www.ltrc.lsu.edu/research_products.html">Download from LTRC →</a></p>
-        </section>
-
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>I'm always happy to talk about research, collaborations or PhD opportunities. The best way to reach me is
-                by email.</p>
-            <p class="email-big"><a href="mailto:prithvirajsingh351@gmail.com">prithvirajsingh351@gmail.com</a></p>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <span>&copy; 2026 Prithvi Raj Singh</span>
-            <span>Last updated: <span id="last-updated-date"></span></span>
+          </div>
+          <div class="card">
+            <h3>Education</h3>
+            <div><p class="strong">MS, Computer Science</p><p class="sub">University of Louisiana at Lafayette</p></div>
+            <div><p class="strong">BS, Computer Science · minor in Mathematics</p><p class="sub">McNeese State University</p></div>
+          </div>
+          <div class="card">
+            <h3>Software</h3>
+            <p class="strong">GeoTechPileCPT</p>
+            <p class="sub">Geotechnical analysis and pile foundation design software for the Louisiana DOTD, funded by the Federal Highway Administration.</p>
+            <a href="https://www.ltrc.lsu.edu/research_products.html">Download from LTRC →</a>
+          </div>
         </div>
-    </footer>
-</body>
+      </div>
+    </div>
+  </section>
 
+  <section id="contact" class="wrap contact">
+    <div class="contact-panel">
+      <div class="text">
+        <p class="kicker">06 · Contact</p>
+        <h2 class="display">Let's talk research, collaborations or PhD opportunities.</h2>
+        <a class="email" href="mailto:prithvirajsingh351@gmail.com">prithvirajsingh351@gmail.com</a>
+      </div>
+      <div class="btns">
+        <a class="btn-outline-light" href="https://scholar.google.com/citations?user=is01NgsAAAAJ&amp;hl=en">Scholar</a>
+        <a class="btn-outline-light" href="https://github.com/Prithviraj97">GitHub</a>
+        <a class="btn-outline-light" href="https://www.linkedin.com/in/prithvi-singh25/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Prithvi Raj Singh</p>
+    <p><a href="hobby.html">Hobbies</a><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+</body>
 </html>

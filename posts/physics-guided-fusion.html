@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!--
+  Paper-explainer post. To write a new one, copy this file into posts/,
+  then replace the title block, the Figure 1 pipeline, the TL;DR and facts,
+  the article sections, the BibTeX inside <pre id="bibtex">, and the references.
+  Add a row for the new post in blog.html (and optionally the home page).
+  Anything in [square brackets] is a placeholder still to fill in.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics-Guided Fusion for Robust 3D Tracking · Prithvi Raj Singh</title>
+  <meta name="description" content="A plain-language explainer of Physics-Guided Fusion: combining deep detection with kinematic motion models for robust 3D tracking of fast-moving small objects.">
+  <meta property="og:title" content="Physics-Guided Fusion for Robust 3D Tracking of Fast Moving Small Objects">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">P</span><span class="brand-name">Prithvi Raj Singh</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../blog.html" aria-current="page">Notes</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="paper-head" id="top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../blog.html">Notes</a> <span aria-hidden="true">/</span> Paper explainer</nav>
+    <p class="chips">
+      <span class="chip chip-round chip-accent">arXiv preprint</span>
+      <span class="chip chip-round">cs.CV</span>
+      <span class="chip chip-round">October 2025</span>
+    </p>
+    <h1>Physics-Guided Fusion for Robust 3D Tracking of Fast Moving Small Objects</h1>
+    <p class="deck">Why a tracker needs physics to follow a racquetball, and how fusing kinematics with deep detection cuts tracking error.</p>
+    <div class="byline">
+      <p class="authors-list">
+        <a href="../index.html">Prithvi Raj Singh<sup>1</sup></a>
+        <span>Raju Gottumukkala<sup>1</sup></span>
+        <span>Anthony S. Maida<sup>1</sup></span>
+        <span>Alan B. Barhorst<sup>2</sup></span>
+        <span>Vijaya Gopu<sup>2</sup></span>
+      </p>
+      <p class="affils">
+        <span><sup>1</sup> University of Louisiana at Lafayette</span>
+        <span><sup>2</sup> [Affiliation]</span>
+      </p>
+    </div>
+    <div class="paper-actions">
+      <a class="btn btn-dark" href="https://arxiv.org/pdf/2510.20126">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper (PDF)</a>
+      <a class="btn btn-ghost" href="https://arxiv.org/abs/2510.20126">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>arXiv</a>
+      <a class="btn btn-ghost" href="#resources">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+      <a class="btn btn-ghost" href="#cite">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z"/></svg>BibTeX</a>
+    </div>
+    <p class="post-meta">Post by Prithvi Raj Singh · [Date] · [N] min read</p>
+  </header>
+
+  <figure class="wrap teaser">
+    <div class="pipeline">
+      <div class="stage"><span class="step">INPUT</span><span class="name">RGB-D camera</span><span class="what">Color and depth frames of the court</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage"><span class="step">STAGE 1</span><span class="name">Deep detector</span><span class="what">Proposes the ball's location in each frame</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage core"><span class="step">STAGE 2 · CORE</span><span class="name">Physics-based tracker</span><span class="what">Kinematic equations predict motion and bridge missed detections</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage"><span class="step">STAGE 3</span><span class="name">Outlier correction</span><span class="what">Flags and fixes measurements that break the physics</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="stage out"><span class="step">OUTPUT</span><span class="name">3D trajectory</span><span class="what">Robust track through occlusion and bounces</span></div>
+    </div>
+    <figcaption><strong>Figure 1.</strong> System overview. A learned detector supplies measurements; a physics-based tracker and an outlier-correction module turn them into a stable 3D trajectory.</figcaption>
+  </figure>
+
+  <section class="wrap summary" aria-label="Summary">
+    <div class="tldr">
+      <span class="label">TL;DR</span>
+      <p>When appearance is unreliable, physics is a strong prior. Letting kinematic motion equations guide a deep detector keeps a tiny, fast ball tracked in 3D through blur, occlusion and bounces.</p>
+    </div>
+    <div class="card fact"><span class="num">≤70%</span><span class="txt">lower average displacement error than Kalman-filter trackers</span></div>
+    <div class="card fact"><span class="num">3D</span><span class="txt">detection and tracking from a single RGB-D camera</span></div>
+    <div class="card fact"><span class="num">Real-time</span><span class="txt">evaluated on a custom racquetball dataset</span></div>
+  </section>
+
+  <div class="wrap post-layout">
+    <aside class="post-aside">
+      <nav class="toc" aria-label="On this page">
+        <p class="kicker">On this page</p>
+        <ol>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#problem">1 · The problem</a></li>
+          <li><a href="#method">2 · Method</a></li>
+          <li class="sub"><a href="#detection">2.1 Detection</a></li>
+          <li class="sub"><a href="#physics">2.2 Physics-based tracking</a></li>
+          <li class="sub"><a href="#outliers">2.3 Outlier correction</a></li>
+          <li><a href="#results">3 · Results</a></li>
+          <li><a href="#limits">4 · Limitations</a></li>
+          <li><a href="#cite">Citation</a></li>
+        </ol>
+      </nav>
+      <div class="resources" id="resources">
+        <p class="kicker">Resources</p>
+        <a href="https://arxiv.org/pdf/2510.20126">Paper PDF</a>
+        <a href="https://doi.org/10.48550/arXiv.2510.20126">DOI: 10.48550/arXiv.2510.20126</a>
+        <a href="#resources">Code: [repository link]</a>
+        <a href="#resources">Dataset: [link or "on request"]</a>
+      </div>
+    </aside>
+
+    <article class="article">
+      <section id="abstract" class="abstract">
+        <h2>Abstract</h2>
+        <p>While computer vision has advanced considerably for general object detection and tracking, the specific problem of fast-moving tiny objects remains underexplored. This paper addresses the significant challenge of detecting and tracking rapidly moving small objects using an RGB-D camera. Our novel system combines deep learning-based detection with physics-based tracking to overcome the limitations of existing approaches. Our contributions include: (1) a comprehensive system design for object detection and tracking of fast-moving small objects in 3D space, (2) an innovative physics-based tracking algorithm that integrates kinematics motion equations to handle outliers and missed detections, and (3) an outlier detection and correction module that significantly improves tracking performance in challenging scenarios such as occlusions and rapid direction changes. We evaluated our proposed system on a custom racquetball dataset. Our evaluation shows our system surpassing Kalman filter based trackers with up to 70% less Average Displacement Error.</p>
+      </section>
+
+      <section id="problem">
+        <h2><span class="num">1</span>The problem</h2>
+        <p>A racquetball is small, fast and bounces off every surface of the court. In a single frame it can be a blurred streak a few pixels wide, half hidden behind a player, or missing entirely. Detectors trained on everyday objects struggle with it, and trackers built on smooth-motion assumptions lose the ball at exactly the moments that matter: the bounce, the rebound, the sudden change of direction.</p>
+        <p>In earlier work <a href="#ref-1">[1]</a> we measured how Kalman-filter-based trackers behave in this regime, and found that their accuracy degrades substantially when objects move fast and bounce irregularly. This paper asks a simple question: what happens if the tracker knows some physics?</p>
+      </section>
+
+      <section id="method">
+        <h2><span class="num">2</span>Method</h2>
+        <p>The system has three parts, shown in Figure 1: a learned detector, a physics-based tracker, and an outlier detection and correction module.</p>
+
+        <h3 id="detection">2.1 Detection</h3>
+        <p>A deep-learning detector proposes the ball's position in each color frame, and the aligned depth image places it in 3D. During the thesis work <a href="#ref-2">[2]</a> we compared YOLO-family and multi-stage detectors for exactly this setting.</p>
+
+        <h3 id="physics">2.2 Physics-based tracking</h3>
+        <!-- TODO: replace (1)-(2) with the exact formulation used in the paper. -->
+        <p>Instead of a generic motion prior, the tracker predicts where the ball will be next from kinematic equations of motion. For a constant-acceleration model:</p>
+        <div class="eq" role="math" aria-label="p at t plus delta t equals p at t plus v at t times delta t plus one half a delta t squared">
+          <span class="math"><b>p</b><sub>t+Δt</sub> = <b>p</b><sub>t</sub> + <b>v</b><sub>t</sub> Δ<i>t</i> + ½ <b>a</b> Δ<i>t</i><sup>2</sup></span>
+          <span class="no">(1)</span>
+        </div>
+        <div class="eq" role="math" aria-label="v at t plus delta t equals v at t plus a delta t">
+          <span class="math"><b>v</b><sub>t+Δt</sub> = <b>v</b><sub>t</sub> + <b>a</b> Δ<i>t</i></span>
+          <span class="no">(2)</span>
+        </div>
+        <p>Here <b>p</b> is the ball's 3D position, <b>v</b> its velocity and <b>a</b> its acceleration. When the detector misses the ball, the prediction from (1) and (2) carries the track forward until the next good measurement arrives.</p>
+
+        <h3 id="outliers">2.3 Outlier detection and correction</h3>
+        <p>Measurements that disagree sharply with the physics prediction are flagged as outliers and corrected, so a single bad detection cannot drag the trajectory off course. This is what keeps the track stable through occlusions and rapid direction changes.</p>
+
+        <figure>
+          <!-- Replace this placeholder with: <img src="../assets/posts/pgf-fig2.png" alt="..."> -->
+          <div class="figure-ph">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+            <strong>[Figure 2 image: tracked vs. ground-truth trajectories]</strong>
+            <span>Drop in a figure from the paper, 16:9</span>
+          </div>
+          <figcaption><strong>Figure 2.</strong> Tracked trajectories compared with ground truth through an occlusion and a rapid direction change.</figcaption>
+        </figure>
+      </section>
+
+      <section id="results">
+        <h2><span class="num">3</span>Results</h2>
+        <p>We evaluated the system on a custom racquetball dataset and compared it with Kalman-filter-based trackers. Average Displacement Error (ADE) fell by up to 70%.</p>
+        <figure>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col" class="r">ADE ↓</th><th scope="col" class="r">[Metric 2] ↓</th><th scope="col" class="r">vs. best KF</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Kalman filter [variant]</td><td class="r n">[x.xx]</td><td class="r n">[x.xx]</td><td class="r">—</td></tr>
+                <tr><td>Kalman filter [variant]</td><td class="r n">[x.xx]</td><td class="r n">[x.xx]</td><td class="r">—</td></tr>
+                <tr class="ours"><td>Physics-guided fusion (ours)</td><td class="r n">[x.xx]</td><td class="r n">[x.xx]</td><td class="r gain">up to −70%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><strong>Table 1.</strong> Tracking error on the racquetball dataset. Lower is better.</figcaption>
+        </figure>
+        <blockquote class="pull">When the ball is a blur, physics still knows where it is going.</blockquote>
+      </section>
+
+      <section id="limits">
+        <h2><span class="num">4</span>Limitations and next steps</h2>
+        <p>The results come from a single sport and a custom dataset, so how far the approach transfers to other fast, small objects is still an open question.</p>
+        <p class="todo">[Add what the motion model assumes, where it still fails, and what you plan next.]</p>
+      </section>
+
+      <section id="cite" class="cite">
+        <div class="cite-head">
+          <h2>Cite this work</h2>
+          <button type="button" class="btn btn-ghost copy-btn" id="copy-bib">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy BibTeX</span></button>
+        </div>
+<pre class="bib" id="bibtex">@misc{singh2025physicsguidedfusionrobust3d,
+  title         = {Physics-Guided Fusion for Robust 3D Tracking of Fast Moving Small Objects},
+  author        = {Prithvi Raj Singh and Raju Gottumukkala and Anthony S. Maida
+                   and Alan B. Barhorst and Vijaya Gopu},
+  year          = {2025},
+  eprint        = {2510.20126},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2510.20126}
+}</pre>
+      </section>
+
+      <section class="refs" aria-labelledby="refs">
+        <h2 id="refs">References</h2>
+        <ol>
+          <li id="ref-1"><span class="k">[1]</span><span>P. R. Singh, A. Maida, R. Gottumukkala. <a href="https://arxiv.org/abs/2509.18451">An Analysis of Kalman Filter based Object Tracking Methods for Fast-Moving Tiny Objects</a>. arXiv:2509.18451, 2025.</span></li>
+          <li id="ref-2"><span class="k">[2]</span><span>P. R. Singh. <a href="https://www.proquest.com/docview/3073043126">Real-time Object Detection and Tracking of Fast-moving Small Objects using RGB-D Camera and Computer Vision Techniques</a>. Master's thesis, University of Louisiana at Lafayette, 2024.</span></li>
+        </ol>
+      </section>
+    </article>
+  </div>
+
+  <section class="author-box" aria-label="About the author">
+    <div class="wrap">
+      <div class="author">
+        <img src="../assets/profile.jpg" alt="Prithvi Raj Singh" width="72" height="72">
+        <div>
+          <p class="who">Prithvi Raj Singh</p>
+          <p class="bio">Researcher in 3D computer vision and robotics at the University of Louisiana at Lafayette.</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="../blog.html">← All notes</a>
+        <a class="btn btn-dark" href="../ANN_Theory.pdf">Next: Neural network notes →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Prithvi Raj Singh</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+  // Copy BibTeX
+  (function () {
+    var btn = document.getElementById('copy-bib');
+    var label = btn.querySelector('span');
+    btn.addEventListener('click', function () {
+      var text = document.getElementById('bibtex').textContent;
+      var done = function () {
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = 'Copy BibTeX'; }, 1800);
+      };
+      var fallback = function () {
+        var r = document.createRange();
+        r.selectNodeContents(document.getElementById('bibtex'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { if (document.execCommand('copy')) { done(); } } catch (e) {}
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+
+  // Highlight the current section in the table of contents
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && byId[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          byId[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>
