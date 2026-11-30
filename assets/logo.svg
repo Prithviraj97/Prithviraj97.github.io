@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Prithvi Raj Singh">
+  <rect width="40" height="40" rx="10" fill="#16181D"/>
+  <g transform="rotate(-25 20 20)">
+    <ellipse cx="20" cy="20" rx="15" ry="5.5" fill="none" stroke="#8597F5" stroke-width="1.8" opacity="0.55"/>
+  </g>
+  <circle cx="20" cy="20" r="8.5" fill="#FAFAF7"/>
+  <g transform="rotate(-25 20 20)">
+    <path d="M5 20 A15 5.5 0 0 0 35 20" fill="none" stroke="#8597F5" stroke-width="1.8"/>
+    <circle cx="31.5" cy="23.5" r="2.6" fill="#8597F5" stroke="#16181D" stroke-width="1.2"/>
+  </g>
+</svg>
